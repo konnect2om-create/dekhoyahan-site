@@ -1,0 +1,1574 @@
+---
+import { getImage } from 'astro:assets';
+import sceneOne from '../../assets/passkey-scene-01-sign-in.png';
+import sceneTwo from '../../assets/passkey-scene-02-same-password.png';
+import sceneThree from '../../assets/passkey-scene-03-interactive-base.png';
+import sceneFour from '../../assets/passkey-scene-04-meet-passkey.png';
+import sceneFive from '../../assets/passkey-scene-05.png';
+import sceneSix from '../../assets/passkey-scene-06.png';
+
+const responsiveWidths = [320, 400, 520, 640, 800, 1060, 1400];
+const responsiveSizes = '(min-width: 980px) min(530px, 54vw), (min-width: 681px) min(530px, calc(100vw - 48px)), min(490px, calc(100vw - 48px))';
+const imageProps = (src) => getImage({
+  src,
+  width: 1400,
+  widths: responsiveWidths,
+  format: 'webp',
+  quality: 90,
+});
+const [sceneOneImage, sceneTwoImage, sceneThreeImage, sceneFourImage, sceneFiveImage, sceneSixImage] = await Promise.all([
+  imageProps(sceneOne),
+  imageProps(sceneTwo),
+  imageProps(sceneThree),
+  imageProps(sceneFour),
+  imageProps(sceneFive),
+  imageProps(sceneSix),
+]);
+const imageAttributes = (image, loading, fetchpriority) => ({
+  ...image.attributes,
+  loading,
+  fetchpriority,
+  decoding: 'async',
+});
+const [sceneOneAttributes, sceneTwoAttributes, sceneThreeAttributes, sceneFourAttributes, sceneFiveAttributes, sceneSixAttributes] = [
+  imageAttributes(sceneOneImage, 'eager', 'high'),
+  imageAttributes(sceneTwoImage, 'lazy', 'low'),
+  imageAttributes(sceneThreeImage, 'lazy', 'low'),
+  imageAttributes(sceneFourImage, 'lazy', 'low'),
+  imageAttributes(sceneFiveImage, 'lazy', 'low'),
+  imageAttributes(sceneSixImage, 'lazy', 'low'),
+];
+---
+
+<div class="passkey-experience" data-passkey-experience data-scene="1">
+  <div class="passkey-experience__stage">
+    <figure class="passkey-experience__art passkey-experience__art--one" data-scene-art="1">
+      <img
+        {...sceneOneAttributes}
+        src={sceneOneImage.src}
+        srcset={sceneOneImage.srcSet.attribute}
+        sizes={responsiveSizes}
+        alt="A finger touches a fingerprint on a smartphone as a nearby laptop shows Signed in."
+      />
+    </figure>
+
+    <figure class="passkey-experience__art passkey-experience__art--two" data-scene-art="2" aria-hidden="true">
+      <img
+        {...sceneTwoAttributes}
+        data-lazy-scene="2"
+        data-src={sceneTwoImage.src}
+        data-srcset={sceneTwoImage.srcSet.attribute}
+        data-sizes={responsiveSizes}
+        alt="Two people in different environments type the same account and password into sign-in screens."
+      />
+    </figure>
+
+    <figure class="passkey-experience__art passkey-experience__art--three" data-scene-art="3" aria-hidden="true">
+      <img
+        {...sceneThreeAttributes}
+        data-lazy-scene="3"
+        data-src={sceneThreeImage.src}
+        data-srcset={sceneThreeImage.srcSet.attribute}
+        data-sizes={responsiveSizes}
+        alt="A phone and laptop sit on a desk, ready for a sign-in demonstration."
+      />
+      <div class="passkey-experience__device-ui" aria-hidden="true">
+        <div class="passkey-experience__phone-screen">
+          <span class="passkey-experience__phone-password" data-phone-password aria-label="Masked password">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</span>
+          <svg class="passkey-experience__key" data-phone-key viewBox="0 0 64 64" focusable="false">
+            <circle cx="22" cy="25" r="11" fill="none" stroke="currentColor" stroke-width="5" />
+            <path d="M30 33 51 54m-8-8 7-7m-13 1 7-7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="passkey-experience__key-proof" data-phone-proof>Proof</span>
+        </div>
+        <div class="passkey-experience__laptop-screen">
+          <span class="passkey-experience__screen-signin" data-screen-signin>Sign in</span>
+          <span class="passkey-experience__screen-transfer" data-screen-transfer></span>
+          <span class="passkey-experience__screen-success" data-screen-success>
+            <span class="passkey-experience__check" aria-hidden="true">&#10003;</span>
+            <span>Signed in</span>
+          </span>
+        </div>
+        <span class="passkey-experience__flight passkey-experience__flight--password" data-flight="password">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</span>
+        <span class="passkey-experience__flight passkey-experience__flight--request" data-flight="request">Show me proof.</span>
+        <span class="passkey-experience__flight passkey-experience__flight--proof" data-flight="proof">Proof</span>
+      </div>
+    </figure>
+
+    <figure class="passkey-experience__art passkey-experience__art--four" data-scene-art="4" aria-hidden="true">
+      <img
+        {...sceneFourAttributes}
+        data-lazy-scene="4"
+        data-src={sceneFourImage.src}
+        data-srcset={sceneFourImage.srcSet.attribute}
+        data-sizes={responsiveSizes}
+        alt="A phone displays a prompt to create a passkey, with fingerprint, face or device PIN options."
+      />
+    </figure>
+
+    <figure class="passkey-experience__art passkey-experience__art--five" data-scene-art="5" aria-hidden="true">
+      <img
+        {...sceneFiveAttributes}
+        data-lazy-scene="5"
+        data-src={sceneFiveImage.src}
+        data-srcset={sceneFiveImage.srcSet.attribute}
+        data-sizes={responsiveSizes}
+        alt="A hand presses a key on a laptop keyboard while the screen shows Signed in."
+      />
+    </figure>
+
+    <figure class="passkey-experience__art passkey-experience__art--six" data-scene-art="6" aria-hidden="true">
+      <img
+        {...sceneSixAttributes}
+        data-lazy-scene="6"
+        data-src={sceneSixImage.src}
+        data-srcset={sceneSixImage.srcSet.attribute}
+        data-sizes={responsiveSizes}
+        alt="A laptop screen compares a password sign-in with a passkey sign-in."
+      />
+    </figure>
+  </div>
+
+  <div class="passkey-experience__tail">
+    <section class="passkey-experience__state passkey-experience__state--one" data-scene-panel="1" aria-labelledby="passkey-scene-one-title">
+      <h2 class="passkey-experience__headline" id="passkey-scene-one-title" tabindex="-1">
+        <span>You touched your phone.</span>
+        <span>A website <em>let you in.</em></span>
+      </h2>
+
+      <button
+        class="passkey-experience__callout"
+        type="button"
+        data-scene-next
+        aria-controls="passkey-scene-two"
+        aria-expanded="false"
+      >
+        What just happened?
+        <span class="passkey-experience__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+
+    <section class="passkey-experience__state passkey-experience__state--two" data-scene-panel="2" id="passkey-scene-two" aria-labelledby="passkey-scene-two-title" aria-hidden="true" inert>
+      <h2 class="passkey-experience__headline" id="passkey-scene-two-title" tabindex="-1">
+        Think about your <em>password.</em>
+      </h2>
+
+      <div class="passkey-experience__supporting">
+        <p>You type it in. The website checks it and lets you in.</p>
+        <p>But if someone else types the same password?</p>
+      </div>
+
+      <p class="passkey-experience__question">How would it know the difference?</p>
+
+      <div class="passkey-experience__actions">
+        <button class="passkey-experience__back" type="button" data-scene-back aria-label="Back to the previous scene">
+          <span class="passkey-experience__back-arrow" aria-hidden="true">&larr;</span>
+          <span>Back</span>
+        </button>
+
+        <button class="passkey-experience__callout" type="button" data-scene-to-three aria-controls="passkey-scene-three">
+          See what changed
+          <span class="passkey-experience__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="passkey-experience__state passkey-experience__state--three" data-scene-panel="3" id="passkey-scene-three" aria-labelledby="passkey-scene-three-title" aria-hidden="true" inert>
+      <h2 class="passkey-experience__headline" id="passkey-scene-three-title" tabindex="-1">
+        What actually leaves your <em>phone?</em>
+      </h2>
+
+      <fieldset class="passkey-experience__methods" data-methods>
+        <legend>Choose a way to sign in</legend>
+        <label><input type="radio" name="passkey-method" value="password" checked> <span>With a password</span></label>
+        <label><input type="radio" name="passkey-method" value="different"> <span>A different way</span></label>
+      </fieldset>
+
+      <button class="passkey-experience__signin" type="button" data-sign-in><span data-sign-in-label>Sign in</span><span class="passkey-experience__arrow" aria-hidden="true">&rarr;</span></button>
+
+      <div class="passkey-experience__result-area" aria-live="polite">
+        <div class="passkey-experience__reveal" data-reveal-password hidden>
+          <p class="passkey-experience__reveal-line">Your password went across.</p>
+          <p>Someone else who knows it can try to sign in as you.</p>
+          <p>Now try signing in a different way.</p>
+        </div>
+        <div class="passkey-experience__reveal" data-reveal-different hidden>
+          <p class="passkey-experience__reveal-line">Same result. Something <em>very different</em> happened.</p>
+          <p>Before, you sent your secret.</p>
+          <p>Now, you send proof.</p>
+          <p>Knowing your password isn't enough to create that proof.</p>
+        </div>
+        <div class="passkey-experience__reveal passkey-experience__reveal--both" data-reveal-both hidden>
+          <p class="passkey-experience__reveal-line">Same result. Something <em>very different</em> happened.</p>
+          <p>Before, you sent your secret.</p>
+          <p>Now, you send proof.</p>
+          <p>Knowing your password isn't enough to create that proof.</p>
+        </div>
+      </div>
+
+      <div class="passkey-experience__actions">
+        <button class="passkey-experience__back" type="button" data-scene-back-three aria-label="Back to the previous scene">
+          <span class="passkey-experience__back-arrow" aria-hidden="true">&larr;</span>
+          <span>Back</span>
+        </button>
+        <button class="passkey-experience__callout" type="button" disabled aria-disabled="true" hidden data-final-reveal-cta>
+          What is this called?
+          <span class="passkey-experience__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="passkey-experience__state passkey-experience__state--four" data-scene-panel="4" id="passkey-scene-four" aria-labelledby="passkey-scene-four-title" aria-hidden="true" inert>
+      <h2 class="passkey-experience__headline" id="passkey-scene-four-title" tabindex="-1">
+        <span>That different way has a name.</span>
+        <span><em>Passkey.</em></span>
+      </h2>
+
+      <div class="passkey-experience__supporting">
+        <p>The next time a website asks you to create a passkey, you'll know why.</p>
+        <p>Your fingerprint, face or PIN helps you use your key.</p>
+      </div>
+
+      <p class="passkey-experience__question">The website gets the proof. Not your fingerprint.</p>
+
+      <div class="passkey-experience__actions">
+        <button class="passkey-experience__back" type="button" data-scene-back-four aria-label="Back to the previous scene">
+          <span class="passkey-experience__back-arrow" aria-hidden="true">&larr;</span>
+          <span>Back</span>
+        </button>
+        <button class="passkey-experience__callout" type="button" data-scene-four-next aria-controls="passkey-scene-five">
+          What if I lose my phone?
+          <span class="passkey-experience__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="passkey-experience__state passkey-experience__state--five" data-scene-panel="5" id="passkey-scene-five" aria-labelledby="passkey-scene-five-title" aria-hidden="true" inert>
+      <h2 class="passkey-experience__headline" id="passkey-scene-five-title" tabindex="-1">
+        <span>Lost your phone?</span>
+        <span>Not necessarily your <em>key.</em></span>
+      </h2>
+
+      <div class="passkey-experience__supporting">
+        <p>Your passkey may already be on another device.</p>
+        <p>If not, account recovery may help.</p>
+      </div>
+
+      <p class="passkey-experience__question">One key. Not always one device.</p>
+
+      <div class="passkey-experience__actions">
+        <button class="passkey-experience__back" type="button" data-scene-back-five aria-label="Back to the previous scene">
+          <span class="passkey-experience__back-arrow" aria-hidden="true">&larr;</span>
+          <span>Back</span>
+        </button>
+        <button class="passkey-experience__callout" type="button" data-scene-five-next aria-controls="passkey-scene-six">
+          So, what happens to passwords?
+          <span class="passkey-experience__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="passkey-experience__state passkey-experience__state--six" data-scene-panel="6" id="passkey-scene-six" aria-labelledby="passkey-scene-six-title" aria-hidden="true" inert>
+      <h2 class="passkey-experience__headline" id="passkey-scene-six-title" tabindex="-1">
+        <span>Passwords aren't gone.</span>
+        <span>But signing in is <em>changing.</em></span>
+      </h2>
+
+      <div class="passkey-experience__supporting">
+        <p>Less to remember. Less to share.</p>
+      </div>
+
+      <p class="passkey-experience__question">Same destination. A different way in.</p>
+
+      <div class="passkey-experience__actions">
+        <button class="passkey-experience__back" type="button" data-scene-replay>
+          Replay
+        </button>
+        <a class="passkey-experience__callout" href="/explore/" data-passkey-explore>
+          Explore another story
+          <span class="passkey-experience__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-passkey-experience]').forEach((root) => {
+    if (!(root instanceof HTMLElement)) return;
+
+    const panels = [...root.querySelectorAll('[data-scene-panel]')];
+    const artwork = [...root.querySelectorAll('[data-scene-art]')];
+    const next = root.querySelector('[data-scene-next]');
+    const sceneTwoCallout = root.querySelector('[data-scene-to-three]');
+    const sceneFourCallout = root.querySelector('[data-scene-four-next]');
+    const sceneFiveCallout = root.querySelector('[data-scene-five-next]');
+    const replay = root.querySelector('[data-scene-replay]');
+    const backButtons = [...root.querySelectorAll('[data-scene-back], [data-scene-back-three], [data-scene-back-four], [data-scene-back-five]')];
+    const signIn = root.querySelector('[data-sign-in]');
+    const signInLabel = signIn?.querySelector('[data-sign-in-label]');
+    const methods = [...root.querySelectorAll('input[name="passkey-method"]')];
+    const phonePassword = root.querySelector('[data-phone-password]');
+    const phoneKey = root.querySelector('[data-phone-key]');
+    const phoneProof = root.querySelector('[data-phone-proof]');
+    const screenSignin = root.querySelector('[data-screen-signin]');
+    const screenTransfer = root.querySelector('[data-screen-transfer]');
+    const screenSuccess = root.querySelector('[data-screen-success]');
+    const flights = [...root.querySelectorAll('[data-flight]')];
+    const revealPassword = root.querySelector('[data-reveal-password]');
+    const revealDifferent = root.querySelector('[data-reveal-different]');
+    const revealBoth = root.querySelector('[data-reveal-both]');
+    const finalRevealCta = root.querySelector('[data-final-reveal-cta]');
+    let focusTimer;
+    const tail = root.querySelector('.passkey-experience__tail');
+
+    if (
+      !(next instanceof HTMLButtonElement) ||
+      !(sceneTwoCallout instanceof HTMLButtonElement) ||
+      !(sceneFourCallout instanceof HTMLButtonElement) ||
+      !(sceneFiveCallout instanceof HTMLButtonElement) ||
+      !(replay instanceof HTMLButtonElement) ||
+      !(signIn instanceof HTMLButtonElement) ||
+      !(signInLabel instanceof HTMLElement) ||
+      !(phonePassword instanceof HTMLElement) ||
+      !(phoneKey instanceof SVGElement) ||
+      !(phoneProof instanceof HTMLElement) ||
+      !(screenSignin instanceof HTMLElement) ||
+      !(screenTransfer instanceof HTMLElement) ||
+      !(screenSuccess instanceof HTMLElement) ||
+      !(revealPassword instanceof HTMLElement) ||
+      !(revealDifferent instanceof HTMLElement) ||
+      !(revealBoth instanceof HTMLElement) ||
+      !(finalRevealCta instanceof HTMLButtonElement) ||
+      !(tail instanceof HTMLElement) ||
+      panels.length !== 6 || artwork.length !== 6
+    ) return;
+
+    const sceneImage = (scene) => root.querySelector(`[data-lazy-scene="${scene}"]`);
+    let pendingScene = null;
+    const ensureSceneImage = async (scene) => {
+      const image = sceneImage(scene);
+      if (!(image instanceof HTMLImageElement)) return;
+
+      if (!image.hasAttribute('src') && image.dataset.src) {
+        image.loading = 'eager';
+        image.fetchPriority = 'low';
+        image.sizes = image.dataset.sizes || '';
+        image.srcset = image.dataset.srcset || '';
+        image.src = image.dataset.src;
+      }
+
+      if (image.complete && image.naturalWidth > 0) return;
+      if (typeof image.decode === 'function') {
+        await image.decode().catch(() => {});
+      } else {
+        await new Promise((resolve) => {
+          image.addEventListener('load', resolve, { once: true });
+          image.addEventListener('error', resolve, { once: true });
+        });
+      }
+    };
+
+    const prepareFollowingScene = (scene) => {
+      if (scene > 6) return;
+      window.setTimeout(() => { void ensureSceneImage(scene); }, 120);
+    };
+
+    const enterScene = async (scene, from) => {
+      if (pendingScene !== null || root.dataset.scene !== from) return false;
+      const request = {};
+      pendingScene = request;
+      try {
+        await ensureSceneImage(scene);
+        if (root.dataset.scene !== from) return false;
+        setScene(scene);
+        prepareFollowingScene(Number(scene) + 1);
+        return true;
+      } finally {
+        if (pendingScene === request) pendingScene = null;
+      }
+    };
+
+    const setScene = (scene) => {
+      if (root.dataset.scene === scene) return;
+      pendingScene = null;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const currentHeight = tail.getBoundingClientRect().height;
+      if (!reducedMotion) tail.style.height = `${currentHeight}px`;
+
+      root.dataset.scene = scene;
+      panels.forEach((panel) => {
+        const active = panel.dataset.scenePanel === scene;
+        panel.setAttribute('aria-hidden', String(!active));
+        panel.inert = !active;
+      });
+      artwork.forEach((art) => art.setAttribute('aria-hidden', String(art.dataset.sceneArt !== scene)));
+      next.setAttribute('aria-expanded', String(scene !== '1'));
+
+      const nextPanel = panels.find((panel) => panel.dataset.scenePanel === scene);
+      if (!nextPanel) return;
+      const focusTarget = nextPanel.querySelector('[tabindex="-1"]');
+      if (!(focusTarget instanceof HTMLElement)) return;
+
+      window.clearTimeout(focusTimer);
+      const focusHeading = () => focusTarget.focus({ preventScroll: true });
+
+      if (!reducedMotion) {
+        const nextHeight = nextPanel.offsetHeight;
+        let finished = false;
+        const clearAnimatedHeight = (event) => {
+          if (event.target !== tail || event.propertyName !== 'height') return;
+          finished = true;
+          tail.style.height = '';
+          tail.removeEventListener('transitionend', clearAnimatedHeight);
+          focusHeading();
+        };
+        tail.addEventListener('transitionend', clearAnimatedHeight);
+        requestAnimationFrame(() => {
+          tail.style.height = `${nextHeight}px`;
+          focusTimer = window.setTimeout(() => {
+            if (finished) return;
+            tail.style.height = '';
+            tail.removeEventListener('transitionend', clearAnimatedHeight);
+            focusHeading();
+          }, 380);
+        });
+      } else {
+        focusHeading();
+      }
+    };
+
+    next.addEventListener('click', async () => {
+      if (root.dataset.scene !== '1') return;
+      if (!await enterScene('2', '1')) return;
+      window.zaraz?.track('hero_start', { topic: 'passkeys', scene: 2 });
+    });
+
+    sceneTwoCallout.addEventListener('click', async () => {
+      if (root.dataset.scene !== '2') return;
+      if (!await enterScene('3', '2')) return;
+      window.zaraz?.track('passkey_scene_three_open', { topic: 'passkeys', scene: 3 });
+    });
+
+    sceneFourCallout.addEventListener('click', async () => {
+      if (root.dataset.scene !== '4') return;
+      if (!await enterScene('5', '4')) return;
+      window.zaraz?.track('passkey_scene_five_open', { topic: 'passkeys', scene: 5 });
+    });
+
+    sceneFiveCallout.addEventListener('click', async () => {
+      if (root.dataset.scene !== '5') return;
+      if (!await enterScene('6', '5')) return;
+      window.zaraz?.track('passkey_scene_six_open', { topic: 'passkeys', scene: 6 });
+    });
+
+    backButtons.forEach((back) => back.addEventListener('click', () => {
+      const currentScene = root.dataset.scene;
+      const previousScene = currentScene === '2' ? '1' : currentScene === '3' ? '2' : currentScene === '4' ? '3' : currentScene === '5' ? '4' : null;
+      if (previousScene) {
+        setScene(previousScene);
+        window.zaraz?.track('passkey_back', { topic: 'passkeys', from_scene: Number(currentScene), to_scene: Number(previousScene) });
+      }
+    }));
+
+    const completed = new Set();
+    let animating = false;
+    const updateRevelation = (method) => {
+      const bothCompleted = completed.has('password') && completed.has('different');
+      revealPassword.hidden = bothCompleted || !(method === 'password' && completed.has('password'));
+      revealDifferent.hidden = bothCompleted || !(method === 'different' && completed.has('different'));
+      revealBoth.hidden = !bothCompleted;
+      finalRevealCta.hidden = !bothCompleted;
+      finalRevealCta.disabled = !bothCompleted;
+      finalRevealCta.setAttribute('aria-disabled', String(!bothCompleted));
+    };
+
+    finalRevealCta.addEventListener('click', async () => {
+      if (root.dataset.scene !== '3' || finalRevealCta.disabled) return;
+      if (!await enterScene('4', '3')) return;
+      window.zaraz?.track('passkey_scene_four_open', { topic: 'passkeys', scene: 4 });
+    });
+
+    const updateMethod = () => {
+      const method = methods.find((input) => input instanceof HTMLInputElement && input.checked)?.value || 'password';
+      root.dataset.method = method;
+      screenSuccess.classList.remove('is-visible');
+      screenSignin.classList.remove('is-hidden');
+      screenTransfer.textContent = '';
+      screenTransfer.classList.remove('is-visible');
+      phonePassword.classList.toggle('is-visible', method === 'password');
+      phoneKey.classList.toggle('is-visible', method === 'different');
+      phoneProof.classList.remove('is-visible');
+      signInLabel.textContent = completed.has(method) ? 'Try again' : 'Sign in';
+      updateRevelation(method);
+      return method;
+    };
+
+    methods.forEach((input) => input.addEventListener('change', () => {
+      if (!animating && input.checked) {
+        updateMethod();
+        window.zaraz?.track('passkey_method_select', { topic: 'passkeys', scene: 3, method: input.value });
+      }
+    }));
+
+    replay.addEventListener('click', () => {
+      if (root.dataset.scene !== '6') return;
+      completed.clear();
+      animating = false;
+      delete root.dataset.discovered;
+      delete root.dataset.animation;
+      root.querySelectorAll('.is-flying').forEach((flight) => flight.classList.remove('is-flying'));
+      phoneKey.classList.remove('is-highlighted');
+      signIn.disabled = false;
+      methods.forEach((input) => {
+        input.disabled = false;
+        input.checked = input.value === 'password';
+      });
+      backButtons.forEach((button) => { button.disabled = false; });
+      updateMethod();
+      setScene('1');
+      window.zaraz?.track('passkey_replay', { topic: 'passkeys', from_scene: 6, to_scene: 1 });
+    });
+
+    const finish = (method) => {
+      flights.forEach((flight) => flight.classList.remove('is-flying'));
+      delete root.dataset.animation;
+      screenTransfer.textContent = method === 'password' ? '••••••••' : 'Proof';
+      screenTransfer.classList.add('is-visible');
+      if (method === 'password') phonePassword.classList.remove('is-visible');
+      else phoneProof.classList.remove('is-visible');
+      screenSignin.classList.add('is-hidden');
+      screenSuccess.classList.add('is-visible');
+      if (!completed.has(method)) {
+        completed.add(method);
+        window.zaraz?.track(method === 'password' ? 'passkey_password_complete' : 'passkey_different_way_complete', { topic: 'passkeys', scene: 3, method });
+      }
+      root.dataset.discovered = 'true';
+      signInLabel.textContent = 'Try again';
+      updateRevelation(method);
+      animating = false;
+      signIn.disabled = false;
+      methods.forEach((input) => { input.disabled = false; });
+      backButtons.forEach((button) => { button.disabled = false; });
+    };
+
+    const runAnimation = (method) => {
+      if (animating || root.dataset.scene !== '3') return;
+      animating = true;
+      signIn.disabled = true;
+      signInLabel.textContent = 'Signing in…';
+      methods.forEach((input) => { input.disabled = true; });
+      backButtons.forEach((button) => { button.disabled = true; });
+      screenSuccess.classList.remove('is-visible');
+      screenSignin.classList.remove('is-hidden');
+      screenTransfer.classList.remove('is-visible');
+      screenTransfer.textContent = '';
+      root.dataset.animation = method;
+      window.zaraz?.track('passkey_sign_in', { topic: 'passkeys', scene: 3, method });
+
+      const steps = method === 'password' ? ['password'] : ['request', 'proof'];
+      if (method === 'password') phonePassword.classList.add('is-visible');
+      else {
+        phoneKey.classList.add('is-visible');
+        phoneProof.classList.remove('is-visible');
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (method === 'different') phoneProof.classList.add('is-visible');
+        finish(method);
+        return;
+      }
+
+      let step = 0;
+      const playStep = () => {
+        if (step >= steps.length) {
+          finish(method);
+          return;
+        }
+        const flight = flights.find((item) => item.dataset.flight === steps[step]);
+        if (!(flight instanceof HTMLElement)) {
+          finish(method);
+          return;
+        }
+        flight.classList.remove('is-flying');
+        void flight.offsetWidth;
+        flight.classList.add('is-flying');
+        const onEnd = (event) => {
+          if (event.target !== flight || !event.animationName) return;
+          flight.removeEventListener('animationend', onEnd);
+          if (steps[step] === 'request') {
+            phoneKey.classList.add('is-visible', 'is-highlighted');
+            window.setTimeout(() => phoneKey.classList.remove('is-highlighted'), 380);
+            phoneProof.classList.add('is-visible');
+          }
+          step += 1;
+          playStep();
+        };
+        flight.addEventListener('animationend', onEnd);
+      };
+      playStep();
+    };
+
+    signIn.addEventListener('click', () => runAnimation(updateMethod()));
+    flights.forEach((flight) => flight.addEventListener('animationcancel', () => {
+      if (animating) finish(root.dataset.animation === 'different' ? 'different' : 'password');
+    }));
+    updateMethod();
+
+    const openingImage = root.querySelector('[data-scene-art="1"] img');
+    if (openingImage instanceof HTMLImageElement) {
+      const prepareSceneTwo = () => prepareFollowingScene(2);
+      if (openingImage.complete && openingImage.naturalWidth > 0) prepareSceneTwo();
+      else {
+        openingImage.addEventListener('load', prepareSceneTwo, { once: true });
+        openingImage.addEventListener('error', prepareSceneTwo, { once: true });
+      }
+    }
+  });
+</script>
+
+<style>
+  .passkey-experience {
+    --passkey-w: min(530px, 100%);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-top: clamp(26px, calc(21vh - 108px), 92px);
+  }
+
+  /* Scene 1 follows the story library's opening composition: the sentence
+     holds the left column and its approved photograph holds the right. */
+  .passkey-experience[data-scene='1'] {
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 52fr);
+    align-items: center;
+    gap: clamp(16px, 2vw, 28px);
+    padding-top: 0;
+  }
+
+  .passkey-experience__stage {
+    position: relative;
+    width: var(--passkey-w);
+    margin-inline: auto;
+    overflow: hidden;
+    aspect-ratio: 1672 / 941;
+    border-radius: 14px;
+    background: var(--paper);
+    transition: aspect-ratio 700ms cubic-bezier(0.2, 0.72, 0.28, 1);
+  }
+
+  .passkey-experience[data-scene='3'] .passkey-experience__stage {
+    aspect-ratio: 1871 / 840;
+  }
+
+  .passkey-experience[data-scene='4'] .passkey-experience__stage {
+    aspect-ratio: 1871 / 840;
+  }
+
+  .passkey-experience[data-scene='5'] .passkey-experience__stage {
+    aspect-ratio: 1672 / 941;
+  }
+
+  .passkey-experience[data-scene='6'] .passkey-experience__stage {
+    aspect-ratio: 1672 / 941;
+  }
+
+  .passkey-experience__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    transition: opacity 700ms cubic-bezier(0.2, 0.72, 0.28, 1);
+  }
+
+  .passkey-experience__art--two {
+    opacity: 0;
+  }
+
+  .passkey-experience__art--three {
+    opacity: 0;
+  }
+
+  .passkey-experience__art--four {
+    opacity: 0;
+  }
+
+  .passkey-experience__art--five {
+    opacity: 0;
+  }
+
+  .passkey-experience__art--six {
+    opacity: 0;
+  }
+
+  .passkey-experience[data-scene='2'] .passkey-experience__art--one {
+    opacity: 0;
+  }
+
+  .passkey-experience[data-scene='2'] .passkey-experience__art--two {
+    opacity: 1;
+  }
+
+  .passkey-experience[data-scene='3'] .passkey-experience__art--one,
+  .passkey-experience[data-scene='3'] .passkey-experience__art--two {
+    opacity: 0;
+  }
+
+  .passkey-experience[data-scene='3'] .passkey-experience__art--three {
+    opacity: 1;
+  }
+
+  .passkey-experience[data-scene='4'] .passkey-experience__art--one,
+  .passkey-experience[data-scene='4'] .passkey-experience__art--two,
+  .passkey-experience[data-scene='4'] .passkey-experience__art--three {
+    opacity: 0;
+  }
+
+  .passkey-experience[data-scene='4'] .passkey-experience__art--four {
+    opacity: 1;
+  }
+
+  .passkey-experience[data-scene='5'] .passkey-experience__art--one,
+  .passkey-experience[data-scene='5'] .passkey-experience__art--two,
+  .passkey-experience[data-scene='5'] .passkey-experience__art--three,
+  .passkey-experience[data-scene='5'] .passkey-experience__art--four {
+    opacity: 0;
+  }
+
+  .passkey-experience[data-scene='5'] .passkey-experience__art--five {
+    opacity: 1;
+  }
+
+  .passkey-experience[data-scene='6'] .passkey-experience__art--one,
+  .passkey-experience[data-scene='6'] .passkey-experience__art--two,
+  .passkey-experience[data-scene='6'] .passkey-experience__art--three,
+  .passkey-experience[data-scene='6'] .passkey-experience__art--four,
+  .passkey-experience[data-scene='6'] .passkey-experience__art--five {
+    opacity: 0;
+  }
+
+  .passkey-experience[data-scene='6'] .passkey-experience__art--six {
+    opacity: 1;
+  }
+
+  .passkey-experience__art :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .passkey-experience__tail {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    width: var(--passkey-w);
+    margin: 16px auto 0;
+    transition: height 320ms ease;
+  }
+
+  .passkey-experience__state {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    min-width: 0;
+    transition: opacity 280ms ease, visibility 0s linear 280ms;
+  }
+
+  .passkey-experience__state--one {
+    position: relative;
+  }
+
+  .passkey-experience[data-scene='1'] .passkey-experience__stage {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .passkey-experience[data-scene='1'] .passkey-experience__tail {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .passkey-experience[data-scene='1'] .passkey-experience__headline {
+    max-width: none;
+    font-size: clamp(23px, 2.6vw, 32px);
+    line-height: 1.18;
+    letter-spacing: -0.028em;
+  }
+
+  .passkey-experience[data-scene='1'] .passkey-experience__callout {
+    color: var(--saffron-deep);
+    font-size: clamp(18.67px, 1.5vw, 19px);
+  }
+
+  .passkey-experience[data-scene='1'] .passkey-experience__arrow {
+    border: 1.5px solid var(--saffron-deep);
+    background: transparent;
+    color: var(--saffron-deep);
+    font-size: 11px;
+  }
+
+  .passkey-experience__state--two {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience__state--three {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience__state--four {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience__state--five {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience__state--six {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience[data-scene='2'] .passkey-experience__state--one {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience[data-scene='2'] .passkey-experience__state--two {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .passkey-experience[data-scene='3'] .passkey-experience__state--one,
+  .passkey-experience[data-scene='3'] .passkey-experience__state--two {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience[data-scene='3'] .passkey-experience__state--three {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .passkey-experience[data-scene='4'] .passkey-experience__state--one,
+  .passkey-experience[data-scene='4'] .passkey-experience__state--two,
+  .passkey-experience[data-scene='4'] .passkey-experience__state--three {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience[data-scene='4'] .passkey-experience__state--four {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .passkey-experience[data-scene='5'] .passkey-experience__state--one,
+  .passkey-experience[data-scene='5'] .passkey-experience__state--two,
+  .passkey-experience[data-scene='5'] .passkey-experience__state--three,
+  .passkey-experience[data-scene='5'] .passkey-experience__state--four {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience[data-scene='5'] .passkey-experience__state--five {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .passkey-experience[data-scene='6'] .passkey-experience__state--one,
+  .passkey-experience[data-scene='6'] .passkey-experience__state--two,
+  .passkey-experience[data-scene='6'] .passkey-experience__state--three,
+  .passkey-experience[data-scene='6'] .passkey-experience__state--four,
+  .passkey-experience[data-scene='6'] .passkey-experience__state--five {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .passkey-experience[data-scene='6'] .passkey-experience__state--six {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .passkey-experience__headline {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(19px, 1.9vw, 24px);
+    font-weight: 620;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+  }
+
+  .passkey-experience__headline span {
+    display: block;
+  }
+
+  .passkey-experience__headline em {
+    color: var(--cobalt);
+    font-style: normal;
+  }
+
+  .passkey-experience__callout {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin-top: 11px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cobalt);
+    font-family: var(--sans);
+    font-size: clamp(14px, 1.4vw, 15.5px);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    opacity: 1;
+    cursor: pointer;
+  }
+
+  .passkey-experience__callout:disabled {
+    cursor: default;
+  }
+
+  .passkey-experience__arrow {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--saffron);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 160ms ease;
+  }
+
+  .passkey-experience__callout:not(:disabled):hover .passkey-experience__arrow {
+    transform: translateX(2px);
+  }
+
+  .passkey-experience__callout:focus-visible,
+  .passkey-experience__back:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 4px;
+  }
+
+  .passkey-experience__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .passkey-experience__back-arrow {
+    color: var(--cobalt);
+  }
+
+  .passkey-experience__device-ui {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1871 / 840;
+    transform: translateY(-50%);
+    overflow: hidden;
+    color: var(--ink);
+    font-family: var(--sans);
+    pointer-events: none;
+  }
+
+  .passkey-experience__phone-screen,
+  .passkey-experience__laptop-screen {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+
+  .passkey-experience__phone-screen {
+    left: 20.9%;
+    top: 24%;
+    width: 12.4%;
+    height: 57.7%;
+    border-radius: 8% / 4%;
+    background: rgba(247, 248, 251, 0.96);
+    font-size: clamp(8px, 1.2vw, 11px);
+  }
+
+  .passkey-experience__laptop-screen {
+    left: 50.8%;
+    top: 19.5%;
+    width: 36.2%;
+    height: 49%;
+    display: block;
+    font-size: clamp(10px, 1.75vw, 17px);
+  }
+
+  .passkey-experience__phone-password,
+  .passkey-experience__key,
+  .passkey-experience__key-proof {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .passkey-experience__phone-password {
+    color: var(--saffron);
+    font-size: clamp(8px, 1.25vw, 12px);
+    letter-spacing: 0.02em;
+  }
+
+  .passkey-experience__key {
+    width: 72%;
+    color: var(--cobalt);
+    transition: filter 220ms ease, transform 220ms ease;
+  }
+
+  .passkey-experience__key-proof {
+    top: 59%;
+    color: var(--cobalt);
+    font-size: clamp(7px, 1.1vw, 10px);
+    font-weight: 700;
+  }
+
+  .passkey-experience__phone-password.is-visible,
+  .passkey-experience__key.is-visible,
+  .passkey-experience__key-proof.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .passkey-experience__key.is-highlighted {
+    filter: drop-shadow(0 0 5px rgba(36, 92, 255, 0.7));
+    transform: scale(1.12);
+  }
+
+  .passkey-experience__screen-signin,
+  .passkey-experience__screen-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 30%;
+    min-height: 18%;
+    padding: 0.4em 1em;
+    border: 1px solid rgba(30, 42, 54, 0.17);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.88);
+    font-size: 0.85em;
+  }
+
+  .passkey-experience__screen-signin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .passkey-experience__screen-transfer {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    display: none;
+    padding: 0.26em 0.55em;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--saffron);
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transform: translateX(-50%);
+  }
+
+  .passkey-experience__screen-transfer.is-visible {
+    display: block;
+  }
+
+  .passkey-experience[data-method='different'] .passkey-experience__screen-transfer {
+    color: var(--cobalt);
+    letter-spacing: 0;
+  }
+
+  .passkey-experience__screen-signin.is-hidden,
+  .passkey-experience__screen-success {
+    display: none;
+  }
+
+  .passkey-experience__screen-success.is-visible {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    display: inline-flex;
+    border-color: rgba(61, 151, 100, 0.24);
+    color: #143924;
+    transform: translate(-50%, -50%);
+  }
+
+  .passkey-experience__check {
+    display: inline-grid;
+    width: 1.55em;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: #55a775;
+    color: white;
+    font-size: 0.8em;
+    font-weight: 700;
+  }
+
+  .passkey-experience__flight {
+    position: absolute;
+    z-index: 2;
+    top: 52.85%;
+    left: 27%;
+    display: none;
+    max-width: 27%;
+    padding: 0.42em 0.7em;
+    border: 1px solid rgba(27, 34, 42, 0.14);
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow: 0 2px 8px rgba(25, 34, 45, 0.18);
+    color: var(--ink);
+    font-size: clamp(7px, 1.15vw, 11px);
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .passkey-experience__flight--password,
+  .passkey-experience__flight--proof {
+    color: var(--saffron);
+    font-weight: 700;
+  }
+
+  .passkey-experience__flight--request {
+    left: 69%;
+  }
+
+  .passkey-experience__flight.is-flying {
+    display: block;
+    animation: passkey-password-flight 1050ms cubic-bezier(0.35, 0.05, 0.25, 1) both;
+  }
+
+  .passkey-experience[data-animation='different'] .passkey-experience__flight--request.is-flying {
+    animation-name: passkey-request-flight;
+  }
+
+  .passkey-experience[data-animation='different'] .passkey-experience__flight--proof.is-flying {
+    animation-name: passkey-proof-flight;
+  }
+
+  .passkey-experience__flight--proof {
+    color: var(--cobalt);
+  }
+
+  @keyframes passkey-password-flight {
+    from { top: 52.85%; left: 27%; opacity: 0; }
+    12% { opacity: 1; }
+    to { top: 44%; left: 69%; opacity: 1; }
+  }
+
+  @keyframes passkey-request-flight {
+    from { top: 44%; left: 69%; opacity: 0; }
+    12% { opacity: 1; }
+    to { top: 52.85%; left: 27%; opacity: 1; }
+  }
+
+  @keyframes passkey-proof-flight {
+    from { top: 52.85%; left: 27%; opacity: 0; }
+    12% { opacity: 1; }
+    to { top: 44%; left: 69%; opacity: 1; }
+  }
+
+  .passkey-experience__methods {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: fit-content;
+    gap: 2px;
+    margin: 11px 0 0;
+    padding: 3px;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 14px;
+  }
+
+  .passkey-experience__methods legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .passkey-experience__methods label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .passkey-experience__methods input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .passkey-experience__methods label span {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    padding: 0 13px;
+    border-radius: 999px;
+    color: var(--ink-soft);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .passkey-experience__methods input:checked + span {
+    background: var(--cobalt);
+    color: #fff;
+  }
+
+  .passkey-experience__methods input:focus-visible,
+  .passkey-experience__signin:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 3px;
+  }
+
+  .passkey-experience__methods input:focus-visible + span {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  .passkey-experience__signin {
+    min-width: 108px;
+    min-height: 44px;
+    margin-top: 5px;
+    padding: 7px 14px;
+    border: 1px solid color-mix(in srgb, var(--saffron) 55%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: 700 14px/1.3 var(--sans);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .passkey-experience__signin:not(:disabled):hover {
+    border-color: var(--saffron);
+    background: color-mix(in srgb, var(--saffron) 7%, transparent);
+  }
+
+  .passkey-experience__signin:not(:disabled):hover .passkey-experience__arrow {
+    transform: translateX(2px);
+  }
+
+  .passkey-experience__signin:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .passkey-experience__reveal {
+    margin-top: 0;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .passkey-experience__reveal[hidden] {
+    display: none;
+  }
+
+  .passkey-experience__reveal p {
+    margin: 0;
+  }
+
+  .passkey-experience__reveal-line {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .passkey-experience__reveal--both {
+    margin-top: 0;
+  }
+
+  .passkey-experience__result-area {
+    min-height: 0;
+    margin-top: 0;
+    transition: min-height 320ms ease;
+  }
+
+  .passkey-experience[data-animation] .passkey-experience__result-area,
+  .passkey-experience[data-discovered='true'] .passkey-experience__result-area {
+    min-height: 68px;
+    margin-top: 8px;
+  }
+
+  .passkey-experience[data-discovered='true'] .passkey-experience__actions {
+    margin-top: 6px;
+  }
+
+  .passkey-experience__reveal em {
+    color: var(--cobalt);
+    font-style: normal;
+  }
+
+  .passkey-experience__supporting {
+    display: grid;
+    gap: 4px;
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: clamp(14px, 1.25vw, 15px);
+    line-height: 1.45;
+  }
+
+  .passkey-experience__supporting p,
+  .passkey-experience__question {
+    margin: 0;
+  }
+
+  .passkey-experience__question {
+    margin-top: 12px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(17px, 1.55vw, 19px);
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+  }
+
+  .passkey-experience__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .passkey-experience__actions .passkey-experience__callout,
+  .passkey-experience__actions .passkey-experience__back {
+    position: relative;
+    min-height: 44px;
+    margin-block: -11px;
+  }
+
+  .passkey-experience__actions [data-final-reveal-cta][hidden] {
+    display: none;
+  }
+
+  @media (max-width: 1319px) {
+    .passkey-experience {
+      --passkey-w: min(530px, 100%);
+      align-items: center;
+      padding-top: 0;
+    }
+
+    .passkey-experience__stage,
+    .passkey-experience__tail {
+      margin-inline: auto;
+    }
+
+    .passkey-experience__tail {
+      justify-items: center;
+      text-align: center;
+    }
+
+  }
+
+  @media (max-width: 979px) {
+    /* Security's opening stacks the copy first, with the picture directly
+       below it. Keep the same order here and leave later scenes unchanged. */
+    .passkey-experience[data-scene='1'] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-items: start;
+      gap: clamp(16px, 2.4vh, 24px);
+    }
+
+    .passkey-experience[data-scene='1'] .passkey-experience__tail {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: stretch;
+      margin: 0;
+      justify-items: start;
+      text-align: left;
+    }
+
+    .passkey-experience[data-scene='1'] .passkey-experience__stage {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: center;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .passkey-experience {
+      --passkey-w: min(490px, 100%);
+    }
+
+    .passkey-experience__tail {
+      margin-top: 14px;
+    }
+
+    .passkey-experience__headline {
+      font-size: clamp(20px, 5.4vw, 24px);
+      line-height: 1.2;
+    }
+
+    .passkey-experience[data-scene='1'] .passkey-experience__headline {
+      font-size: clamp(20px, 5.4vw, 24px);
+    }
+
+    .passkey-experience__callout {
+      margin-top: 8px;
+    }
+
+    .passkey-experience__supporting {
+      font-size: 14px;
+    }
+
+    .passkey-experience__question {
+      margin-top: 11px;
+      font-size: 18px;
+    }
+
+    .passkey-experience__actions {
+      gap: 14px;
+      margin-top: 9px;
+    }
+
+    .passkey-experience__methods {
+      justify-content: center;
+      margin: 8px auto 0;
+      font-size: 13px;
+    }
+
+    .passkey-experience__methods label {
+      min-height: 44px;
+    }
+
+    .passkey-experience__methods label span {
+      min-height: 44px;
+      padding-inline: 11px;
+    }
+
+    .passkey-experience__signin {
+      margin-top: 1px;
+    }
+
+    .passkey-experience__reveal {
+      font-size: 13.5px;
+    }
+
+    .passkey-experience__flight {
+      padding: 0.36em 0.5em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .passkey-experience__art,
+    .passkey-experience__state,
+    .passkey-experience__tail,
+    .passkey-experience__signin,
+    .passkey-experience__arrow,
+    .passkey-experience__result-area {
+      transition: none;
+    }
+
+    .passkey-experience__flight.is-flying {
+      animation-duration: 1ms;
+    }
+
+    .passkey-experience__key {
+      transition: none;
+    }
+
+    .passkey-experience__methods label span {
+      transition: none;
+    }
+
+    .passkey-experience__stage {
+      transition: none;
+    }
+  }
+</style>

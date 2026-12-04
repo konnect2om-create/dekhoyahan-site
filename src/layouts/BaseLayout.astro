@@ -19,6 +19,8 @@ const {
   // Structured data describing this page's own content. The site-wide
   // Organization and WebSite nodes are always emitted; this adds to them.
   schema = [] as SchemaNode[],
+  // Explicit indexing policy for routes such as development-only previews.
+  robots = undefined,
 } = Astro.props;
 ---
 <!doctype html>
@@ -28,6 +30,7 @@ const {
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
     <meta name="theme-color" content="#f8f5ef" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

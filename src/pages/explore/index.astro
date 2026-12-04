@@ -59,12 +59,21 @@ const [newest, ...olderStories] = stories;
             story loop below — this entry is simply rendered ahead of the
             Features block instead of waiting behind it. Not lazy-loaded:
             it is the one card that is always above the fold. */}
-        <li class="explore-index__item">
+        <li class:list={["explore-index__item", { "explore-index__item--passkeys": newest.slug === 'passkeys' }]}>
           <a href={`/explore/${newest.slug}/`}>
             <span class="explore-index__glyph" aria-hidden="true">
               <img src={newest.thumb} alt="" width="720" height="480" decoding="async" />
             </span>
-            <h3>{newest.cardTitle}<span class="explore-index__arrow" aria-hidden="true">&rarr;</span></h3>
+            <h3>
+              {newest.cardTitleLines ? (
+                <>
+                  <span class="explore-index__title-line">{newest.cardTitleLines[0]}</span>
+                  <span class="explore-index__title-line">{newest.cardTitleLines[1]}<span class="explore-index__arrow" aria-hidden="true">&rarr;</span></span>
+                </>
+              ) : (
+                <>{newest.cardTitle}<span class="explore-index__arrow" aria-hidden="true">&rarr;</span></>
+              )}
+            </h3>
             <p>{newest.cardTeaser}</p>
           </a>
         </li>
@@ -82,12 +91,21 @@ const [newest, ...olderStories] = stories;
         ))}
 
         {olderStories.map((story) => (
-          <li class="explore-index__item">
+          <li class:list={["explore-index__item", { "explore-index__item--passkeys": story.slug === 'passkeys' }]}>
             <a href={`/explore/${story.slug}/`}>
               <span class="explore-index__glyph" aria-hidden="true">
                 <img src={story.thumb} alt="" width="720" height="480" loading="lazy" decoding="async" />
               </span>
-              <h3>{story.cardTitle}<span class="explore-index__arrow" aria-hidden="true">&rarr;</span></h3>
+              <h3>
+                {story.cardTitleLines ? (
+                  <>
+                    <span class="explore-index__title-line">{story.cardTitleLines[0]}</span>
+                    <span class="explore-index__title-line">{story.cardTitleLines[1]}<span class="explore-index__arrow" aria-hidden="true">&rarr;</span></span>
+                  </>
+                ) : (
+                  <>{story.cardTitle}<span class="explore-index__arrow" aria-hidden="true">&rarr;</span></>
+                )}
+              </h3>
               <p>{story.cardTeaser}</p>
             </a>
           </li>
@@ -298,6 +316,12 @@ const [newest, ...olderStories] = stories;
 
   .explore-index__item a:hover h3 {
     color: var(--cobalt);
+  }
+
+  .explore-index__item--passkeys .explore-index__title-line {
+    display: block;
+    width: max-content;
+    max-width: 100%;
   }
 
   /* Small, refined affordance sitting right beside each title — the

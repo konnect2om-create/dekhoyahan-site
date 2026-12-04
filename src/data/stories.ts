@@ -59,12 +59,15 @@ import aiAnsweredShare from '../assets/social/ai-answered-you-share.webp';
 import aiStackScene1 from '../assets/ai-stack-scene1.webp';
 import whoChoseScene1 from '../assets/who-chose-what-you-saw-scene1.webp';
 import securityScene1 from '../assets/security-didnt-keep-changing-scene1.webp';
+import passkeysScene1 from '../assets/passkey-scene-01-sign-in.png';
 
 export type Story = {
   /** Route is always `/explore/${slug}/`. */
   slug: string;
   /** First half of the card's sentence pair. */
   cardTitle: string;
+  /** Optional authored line break for a specific Explore card title. */
+  cardTitleLines?: readonly [string, string];
   /** Second half — the question or the line under it. */
   cardTeaser: string;
   /** The page's editorial framing; the <title> is built from this. */
@@ -90,6 +93,26 @@ export type Story = {
 };
 
 export const stories: Story[] = [
+  {
+    slug: 'passkeys',
+    cardTitle: 'You touched your phone.',
+    cardTitleLines: ['You touched', 'your phone.'],
+    cardTeaser: 'A website let you in.',
+    headline: 'You touched your phone. A website let you in.',
+    question: 'What just happened?',
+    shortAnswer:
+      "You didn't type a password. You didn't enter a code. Yet, somehow, the website knew it was you. The website gets the proof. Not your fingerprint.",
+    keyTakeaway: 'The website gets the proof. Not your fingerprint.',
+    description:
+      'You touched your phone. A website let you in. The website gets the proof. Not your fingerprint.',
+    publishedAt: '2026-12-04',
+    image: {
+      src: passkeysScene1,
+      alt: 'A finger touches a fingerprint on a smartphone as a nearby laptop shows Signed in.',
+    },
+    thumb: '/images/thumbs/passkeys-card.webp',
+    featured: false,
+  },
   {
     slug: 'security-didnt-keep-changing',
     cardTitle: "Security didn't keep changing.",

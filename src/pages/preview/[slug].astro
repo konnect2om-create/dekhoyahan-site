@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+let PreviewExperience = null;
+if (import.meta.env.DEV) {
+  const { loadDevelopmentPreview } = await import('../../data/devPreviewRegistry');
+  PreviewExperience = await loadDevelopmentPreview(Astro.params.slug);
+}
+
+export async function getStaticPaths() {
+  // Resolve preview slugs only in dev. Returning no production paths keeps
+  // unpublished previews out of dist and the sitemap.
+  if (!import.meta.env.DEV) return [];
+  const { developmentPreviewSlugs } = await import('../../data/devPreviewRegistry');
+  return developmentPreviewSlugs.map((slug) => ({ params: { slug } }));
+}
+
+---
+
+<BaseLayout
+  title="Passkey scene preview — DekhoYahan"
+  description="Local preview of the first scene in a DekhoYahan experience."
+  robots="noindex, nofollow, noarchive"
+>
+  <section class="dy-hero">
+    <div class="shell dy-hero__grid">
+      <div class="dy-hero__brand">
+        <h1 class="dy-hero__title">
+          Understand the world
+          <span>that's <em>arriving.</em></span>
+        </h1>
+
+        <p class="dy-hero__intro">
+          See how technology works —<br />
+          and understand why it matters.
+        </p>
+
+        <p class="dy-hero__subintro">
+          <span>You don't need a technical background.<br />Just curiosity.</span>
+        </p>
+
+        <div class="dy-hero__signature">
+          <svg class="dy-hero__signature-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span>See it</span>
+          <span class="dy-hero__signature-arrow" aria-hidden="true">→</span>
+          <svg class="dy-hero__signature-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M12 3.5a5.5 5.5 0 0 1 3 10.1c-.6.4-1 1.1-1 1.9v.5H10v-.5c0-.8-.4-1.5-1-1.9A5.5 5.5 0 0 1 12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M10 18.5h4M10.6 20.5h2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>Understand it</span>
+          <span class="dy-hero__signature-arrow" aria-hidden="true">→</span>
+          <svg class="dy-hero__signature-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span>See differently.</span>
+        </div>
+
+        <a class="dy-hero__explore-cta" href="/explore/">
+          Explore
+          <span class="dy-hero__explore-cta__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="dy-hero__feature">
+        {PreviewExperience && <PreviewExperience />}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Preview copy of the homepage hero frame. The live homepage markup and
+     Feature selection remain untouched; layout values follow index.astro. */
+  .dy-hero {
+    position: relative;
+    padding: clamp(38px, 5.5vh, 60px) 0 clamp(54px, 7vh, 76px);
+    overflow: hidden;
+  }
+
+  .dy-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(460px, 0.92fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: clamp(40px, 5vw, 78px);
+  }
+
+  .dy-hero__brand {
+    max-width: 650px;
+    padding-top: clamp(6px, 3.4vh, 34px);
+  }
+
+  .dy-hero__title {
+    max-width: 650px;
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(54px, 4.4vw, 72px);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.052em;
+    text-wrap: balance;
+  }
+
+  .dy-hero__title span { display: block; }
+  .dy-hero__title em { color: var(--cobalt); font-style: normal; }
+
+  .dy-hero__intro {
+    max-width: 545px;
+    margin: clamp(21px, 2.5vh, 27px) 0 0;
+    color: var(--ink-soft);
+    font-size: clamp(17px, 1.25vw, 19px);
+    line-height: 1.58;
+    letter-spacing: -0.012em;
+  }
+
+  .dy-hero__subintro {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 545px;
+    margin: clamp(22px, 2.8vh, 30px) 0 0;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .dy-hero__signature {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: clamp(22px, 2.8vh, 30px) 0 0;
+    padding: 12px 20px;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .dy-hero__signature-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--cobalt);
+  }
+
+  .dy-hero__signature-arrow { color: var(--ink-soft); }
+
+  .dy-hero__explore-cta {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    margin-top: clamp(26px, 3.5vh, 32px);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 620;
+    letter-spacing: -0.006em;
+  }
+
+  .dy-hero__explore-cta__arrow {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--saffron);
+    color: #fff;
+    font-size: 10px;
+    line-height: 1;
+    transition: transform 160ms ease;
+  }
+
+  .dy-hero__explore-cta:hover .dy-hero__explore-cta__arrow { transform: translateX(2px); }
+  .dy-hero__explore-cta:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+
+  @media (max-width: 1319px) {
+    .dy-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+    .dy-hero__brand { max-width: none; }
+  }
+
+  @media (max-width: 680px) {
+    .dy-hero__title { font-size: clamp(42px, 11vw, 56px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dy-hero__explore-cta__arrow { transition: none; }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PasskeySceneOne from '../../components/features/PasskeySceneOne.astro';
+import { storyPageMeta } from '../../data/storyMeta';
+
+const meta = (await storyPageMeta('passkeys', Astro.site))!;
+---
+
+<BaseLayout title={meta.title} description={meta.description} image={meta.image} schema={meta.schema}>
+  <article class="passkeys-explore">
+    <h1 class="passkeys-explore__title">{meta.story.headline}</h1>
+    <PasskeySceneOne />
+  </article>
+</BaseLayout>
+
+<style>
+  .passkeys-explore {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(40px, 6vw, 80px) 24px clamp(72px, 12vh, 132px);
+  }
+
+  .passkeys-explore__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script define:vars={{ topic: 'passkeys', rootSelector: '[data-passkey-experience]' }}>
+  // Match the existing Explore story view rule: half the experience visible
+  // for one continuous second. One visit can emit one view and one complete.
+  const root = document.querySelector(rootSelector);
+  if (root instanceof HTMLElement) {
+    let viewFired = false;
+    let viewTimer = null;
+    const viewObserver = new IntersectionObserver((entries) => {
+      if (viewFired) return;
+      const entry = entries[0];
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+        if (viewTimer === null) {
+          viewTimer = window.setTimeout(() => {
+            viewFired = true;
+            window.zaraz?.track('story_view', { topic });
+            viewObserver.disconnect();
+          }, 1000);
+        }
+      } else if (viewTimer !== null) {
+        clearTimeout(viewTimer);
+        viewTimer = null;
+      }
+    }, { threshold: 0.5 });
+    viewObserver.observe(root);
+
+    let completeFired = false;
+    const completeObserver = new MutationObserver(() => {
+      if (completeFired || root.dataset.scene !== '6') return;
+      completeFired = true;
+      window.zaraz?.track('story_complete', { topic, scene: 6 });
+      completeObserver.disconnect();
+    });
+    completeObserver.observe(root, { attributes: true, attributeFilter: ['data-scene'] });
+
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const exploreLink = target.closest('[data-passkey-explore]');
+      if (exploreLink instanceof HTMLAnchorElement) {
+        window.zaraz?.track('passkey_explore_click', { topic, destination: 'explore' });
+      }
+    });
+  }
+</script>
